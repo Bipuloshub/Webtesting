@@ -1,0 +1,49 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Monthly Expense Tracker</title>
+<style>
+body { font-family: Arial, sans-serif; padding: 20px; max-width: 900px; margin: auto; }
+h2 { margin-top: 0; }
+form, .download-section { margin-bottom: 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px,1fr)); gap: 10px; align-items: end; }
+label { display: flex; flex-direction: column; font-size: 14px; }
+input, select { padding: 8px; border: 1px solid #ccc; border-radius: 6px; }
+button { padding: 10px 14px; background: #2563eb; color: #fff; border: none; border-radius: 8px; cursor: pointer; }
+button:hover { background: #1e40af; }
+.card { border: 1px solid #e5e7eb; border-radius: 12px; padding: 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
+</style>
+</head>
+<body>
+<h2>Monthly Expense Tracker</h2>
+<div class="card">
+<form id="expenseForm" action="/add" method="POST">
+<label>Date<input type="date" name="date" required></label>
+<label>Category<select name="category" required>
+<option value="Anaaj">Anaaj</option>
+<option value="Vegetables">Vegetables</option>
+<option value="Fruits">Fruits</option>
+<option value="Fish">Fish</option>
+<option value="Meat">Meat</option>
+<option value="Masala">Masala</option>
+<option value="Oils">Oils</option>
+<option value="Dairy Food">Dairy Food</option>
+<option value="Process Food">Process Food</option>
+<option value="Health &amp; Beauty">Health &amp; Beauty</option>
+<option value="Bills">Bills</option>
+<option value="EMI">EMI</option>
+<option value="Other">Other</option>
+</select></label>
+<label>Amount<input type="number" name="amount" step="0.01" min="0" required></label>
+<label>Notes<input type="text" name="notes" placeholder="Optional"></label>
+<button type="submit">Add Expense</button>
+</form>
+</div>
+<div class="card download-section">
+<h3>Download Latest Data</h3>
+<a href="/download-csv"><button type="button">Download CSV</button></a>
+</div>
+</body>
+</html>
